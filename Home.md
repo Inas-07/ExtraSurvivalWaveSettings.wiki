@@ -63,6 +63,8 @@ If it is set to `2` (`InSuppliedCourseNode`) then it will only spawn in the spec
 
 To identify the area in which to spawn, use the field `Count` as the area index. The acceptable value of it is `[0, the number of areas in this zone)`, in which `0` denotes Area_`A`, and `1` denotes Area_`B`, and all that.
 
+Also, vanilla spawn types `FromElevatorDirection` and `OnSpawnPoint` are unaffected and should be working fine. But if you find it doesn't work when using this plugin, please let me know.
+
 # Feature 2: Assign waves with `name`, and stop specified waves (instead of all waves) by warden events
 To assign a wave with a name, use the field `WorldEventObjectFilter`:
 ```
