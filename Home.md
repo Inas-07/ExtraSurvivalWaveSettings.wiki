@@ -29,7 +29,7 @@ And for stopping all waves, it is:
 }
 ```
 
-# Feature 1: Spawn Survival Wave in arbitrary `Zone`, and even `Area`.
+# Feature 1: Spawn Survival Wave in arbitrary `Zone`, and `Area`, and even `Position`.
 To use this feature, you'll have to: 
 1. Change your wave spawning event to:
 ```
@@ -39,8 +39,13 @@ To use this feature, you'll have to:
   "DimensionIndex": 0, // dimension
   "Layer": 0, // layer 
   "LocalIndex": 0, // local index
-  "Count": 0, // area index
+  "Count": 0, // area index, used when spawn type is `InSuppliedCourseNode`
   "Delay": 0.0,
+  "Position": { // spawn position, used when spawn type is `InSuppliedCourseNode_OnPosition`
+    "x": 0.2332,
+    "y": -5.1999,
+    "z": 64.5428
+  },
   "EnemyWaveData": {
     "WaveSettings": ID_1, 
     "WavePopulation": ID_2,
@@ -55,11 +60,13 @@ To use this feature, you'll have to:
 Find your survival wave setting, and locate the following fields and modify them according: 
 ```
 "m_overrideWaveSpawnType": false, <------ Set it to true
-"m_survivalWaveSpawnType": 0, <----- change to either 1 (InSuppliedCourseNodeZone) or 2 (InSuppliedCourseNode).
+"m_survivalWaveSpawnType": 0, <----- change to either 1 (InSuppliedCourseNodeZone), 2 (InSuppliedCourseNode) or 3(InSuppliedCourseNode_OnPosition).
 ```
 If `m_survivalWaveSpawnType` is set to `1` (`InSuppliedCourseNodeZone`), the survival wave would spawn only in the areas in the specified zone.
 
 If it is set to `2` (`InSuppliedCourseNode`) then it will only spawn in the specified area (which is more superior than spawn type `OnSpawnPoint`).
+
+If set to `3` (`InSuppliedCourseNode_OnPosition`) then it will only spawn in the specified position. Note: you'll still have to specify the correct area!
 
 To identify the area in which to spawn, use the field `Count` as the area index. The acceptable value of it is `[0, the number of areas in this zone)`, in which `0` denotes Area_`A`, and `1` denotes Area_`B`, and all that.
 
