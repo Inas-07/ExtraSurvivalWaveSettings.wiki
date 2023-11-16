@@ -1,6 +1,6 @@
 # NOTE: 
 This plugin takes full charges of survival wave spawning / stopping via __Warden Objective Events__.
-Alarm waves defined in `ChainedPuzzleDB` is unaffected. 
+Alarm waves defined in `ChainedPuzzleDB` are unaffected. 
 
 Features of this plugin are introduced in the following. To sum up, this plugin includes:
 1. Spawn survival waves in arbitrary zone, area (which invalidates `SurvivalWaveSpawnType`: `"OnSpawnPoint"` by 95%)
@@ -57,9 +57,9 @@ To use this feature, you'll have to:
 }
 ```
 2. Change your survival wave settings (i.e. the `ID_1` above):
-Find your survival wave setting, and locate the following fields and modify them according: 
+Find your survival wave setting, and locate the following fields and modify them accordingly: 
 ```
-"m_overrideWaveSpawnType": false, <------ Set it to true
+"m_overrideWaveSpawnType": false, <------ Set to `true`
 "m_survivalWaveSpawnType": 0, <----- change to either 1 (InSuppliedCourseNodeZone), 2 (InSuppliedCourseNode) or 3(InSuppliedCourseNode_OnPosition).
 ```
 If `m_survivalWaveSpawnType` is set to `1` (`InSuppliedCourseNodeZone`), the survival wave would spawn only in the areas in the specified zone.
@@ -70,10 +70,10 @@ If set to `3` (`InSuppliedCourseNode_OnPosition`) then it will only spawn in the
 
 To identify the area in which to spawn, use the field `Count` as the area index. The acceptable value of it is `[0, the number of areas in this zone)`, in which `0` denotes Area_`A`, and `1` denotes Area_`B`, and all that.
 
-Also, vanilla spawn types `FromElevatorDirection` and `OnSpawnPoint` are unaffected and should be working fine. But if you find it doesn't work when using this plugin, please let me know.
+Also, vanilla spawn types `FromElevatorDirection` and `OnSpawnPoint` are unaffected and should be working fine. But if you find them not working when using this plugin, please let me know.
 
 # Feature 2: Assign waves with `name`, and stop specified waves (instead of all waves) by warden events
-To assign a wave with a name, use the field `WorldEventObjectFilter`:
+To assign a wave with a name, use field `WorldEventObjectFilter`:
 ```
 {
   "Type": 9,
@@ -89,9 +89,9 @@ To assign a wave with a name, use the field `WorldEventObjectFilter`:
   }
 }
 ```
-Note that you can assign multiple waves with one name.
+Note that a name can be shared by multiple waves.
 
-Accordingly, to stop waves with specified name:
+On the other hand, to stop waves with specified name:
 ```
 {
   "Type": 10,
@@ -100,4 +100,4 @@ Accordingly, to stop waves with specified name:
 }
 ```
 
-Besides, you could still stop all survival waves via this event (just as in vanilla) - simply drop the field "WorldEventObjectFilter" or leave it empty.
+In addition, you can still stop all survival waves via this event (just as in vanilla) - simply drop the field "WorldEventObjectFilter" or leave it empty.
